@@ -1,0 +1,58 @@
+{
+  "name": "devtunnel",
+  "version": "1.0.0",
+  "description": "Zero-configuration tunneling tool for local development - Make your localhost accessible from anywhere!",
+  "main": "index.js",
+  "bin": {
+    "devtunnel": "./cloudflare-version/cli.js"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "relay": "node self-hosted-version/relay-server.js",
+    "tunnel": "node self-hosted-version/cli-client.js",
+    "install-cli": "npm install -g .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "tunnel",
+    "ngrok",
+    "cloudflare",
+    "localtunnel",
+    "dev",
+    "proxy",
+    "localhost",
+    "development",
+    "webhook",
+    "webrtc",
+    "内网穿透",
+    "微信支付"
+  ],
+  "author": "OpenClaw",
+  "license": "MIT",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/devtunnel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openclaw/devtunnel/issues"
+  },
+  "homepage": "https://github.com/openclaw/devtunnel#readme",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.13.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nexe": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ]
+}

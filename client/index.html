@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DevTunnel 客户端</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <h1>DevTunnel 客户端</h1>
+      <p class="muted">通过 WebSocket 注册隧道并在浏览器中处理转发请求</p>
+    </div>
+    <div class="header-actions">
+      <button id="btnConfig" class="btn">⚙️ 配置</button>
+      <button id="themeToggle" class="btn">切换为夜间模式</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="panel">
+      <label>服务器地址（WS URL）</label>
+      <input id="serverUrl" placeholder="ws://localhost:3000" />
+
+      <div class="form-grid">
+        <div>
+          <label>Token（可选）</label>
+          <input id="token" placeholder="auth token" />
+        </div>
+        <div>
+          <label>Tunnel ID（可选）</label>
+          <input id="tunnelId" placeholder="留空由服务器生成" />
+        </div>
+      </div>
+
+      <label>Subdomain（可选）</label>
+      <input id="subdomain" placeholder="optional subdomain" />
+
+      <div class="actions">
+        <button id="btnConnect" class="btn primary">连接并注册隧道</button>
+        <button id="btnFetchToken" class="btn">从服务器获取临时 token</button>
+      </div>
+    </section>
+
+    <section class="panel info">
+      <div class="info-row"><span class="label">状态：</span><span id="status" class="badge">未连接</span></div>
+      <div class="info-row"><span class="label">Tunnel URL：</span><a id="tunnelUrl" href="#" class="link">-</a></div>
+    </section>
+
+    <section class="panel">
+      <h2>接收到的请求</h2>
+      <div id="requests" class="requests"></div>
+    </section>
+
+    <section class="panel">
+      <h2>日志</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <!-- 配置对话框 -->
+  <dialog id="configDialog" class="dialog">
+    <div class="dialog-content">
+      <h2>⚙️ 路径访问配置</h2>
+      <p class="muted">设置需要 Token 访问的页面路径</p>
+
+      <div class="form-section">
+        <label>受保护的路径（需要 Token）</label>
+        <p class="muted small">每行一个路径前缀，例如：/admin、/api</p>
+        <textarea id="configProtected" rows="5" placeholder="/admin&#10;/api&#10;/settings"></textarea>
+      </div>
+
+      <div class="form-section">
+        <label>公开的路径（无需 Token）</label>
+        <p class="muted small">每行一个路径前缀，例如：/public、/static</p>
+        <textarea id="configPublic" rows="5" placeholder="/public&#10;/static&#10;/assets"></textarea>
+      </div>
+
+      <div class="form-section">
+        <label>当前 Auth Token</label>
+        <input id="configAuthToken" type="password" readonly />
+        <button id="btnRegenerateToken" class="btn small">重新生成</button>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="btnSaveConfig" class="btn primary">保存配置</button>
+        <button id="btnCloseConfig" class="btn">取消</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
